@@ -1,0 +1,100 @@
+{
+  "name": "git-mr-preview",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.7",
+  "publisher": "moque",
+  "icon": "resources/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dingyuan-wu/git-mr-preview.git"
+  },
+  "homepage": "https://github.com/dingyuan-wu/git-mr-preview#readme",
+  "bugs": {
+    "url": "https://github.com/dingyuan-wu/git-mr-preview/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "mr",
+    "pr",
+    "merge request",
+    "branch compare",
+    "riffle"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:gitMrPreview.open"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitMrPreview.open",
+        "title": "%command.open.title%",
+        "category": "%command.category%",
+        "icon": "$(git-compare)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "gitMrPreview.open",
+          "group": "navigation@10",
+          "when": "scmProvider == git"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "gitMrPreview.open",
+          "group": "git@10",
+          "when": "gitOpenRepositoryCount != 0"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "gitMrPreview.open",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      }
+    ]
+  },
+  "scripts": {
+    "build:ext": "node esbuild.mjs",
+    "build:webview": "vite build",
+    "build": "npm run build:ext && npm run build:webview",
+    "watch:ext": "node esbuild.mjs --watch",
+    "watch:webview": "vite build --watch",
+    "typecheck": "tsc --noEmit && tsc -p webview/tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "diff": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.0",
+    "highlight.js": "^11.11.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

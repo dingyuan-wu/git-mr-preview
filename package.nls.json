@@ -1,0 +1,6 @@
+{
+  "displayName": "Git MR Preview",
+  "description": "Riffle-inspired Git branch MR diff preview for VS Code and RSCode — pick two branches and inspect differences.",
+  "command.open.title": "Compare Branches (MR Preview)",
+  "command.category": "Git MR Preview"
+}

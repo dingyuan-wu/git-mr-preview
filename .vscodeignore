@@ -1,0 +1,13 @@
+.vscode/**
+.gitignore
+src/**
+webview/**
+test/**
+esbuild.mjs
+vite.config.ts
+tsconfig.json
+node_modules/**
+pnpm-lock.yaml
+*.vsix
+**/*.map
+.DS_Store

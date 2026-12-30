@@ -1,0 +1,6 @@
+{
+  "displayName": "Git MR Preview",
+  "description": "参考 Riffle 风格的 VS Code / RSCode Git 分支 MR 差异预览插件——选择两个分支，直观查看差异。",
+  "command.open.title": "对比分支 (MR 预览)",
+  "command.category": "Git MR Preview"
+}
